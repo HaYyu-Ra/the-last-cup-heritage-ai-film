@@ -51,12 +51,12 @@ def make_scene(source, destination, subtitle, size=(1080, 1920), title=False):
                             radius=28, outline=(174, 132, 76), width=max(2, w//500))
         title_font = font(max(38, w//13), True)
         sub_font = font(max(20, w//34))
-        title_text = "THE LAST CUP"
+        title_text = "ETHIOPIAN COFFEE"
         box = d.textbbox((0, 0), title_text, font=title_font)
         d.text(((w-(box[2]-box[0]))/2, h*.42), title_text,
                font=title_font, fill=(238, 205, 153))
         d.line((w*.30, h*.53, w*.70, h*.53), fill=(174,132,76), width=max(2,w//540))
-        note = "An Ethiopian coffee ceremony story"
+        note = "Taste • Terroir • Tradition | AI-generated film"
         box = d.textbbox((0, 0), note, font=sub_font)
         d.text(((w-(box[2]-box[0]))/2, h*.56), note,
                font=sub_font, fill=(231, 220, 205))
