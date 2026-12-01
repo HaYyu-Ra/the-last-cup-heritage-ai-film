@@ -1,44 +1,43 @@
-# The Last Cup — Walkthrough Recording Script
+# Five-minute production walkthrough — Ethiopian Coffee: Taste, Terroir & Tradition
 
-**Target length:** 4:30–5:00. This is a speaking guide. Record an actual screen video; this document is not the walkthrough deliverable.
+**Goal:** record a real screen walkthrough (maximum five minutes) showing the repository, one storyboard edit, the actual render command, logs and output verification. This file is a guide, not a recording.
 
-## 0:00–0:35 — Introduction
+## Recording sequence (target 4:30)
 
-“Hello, my name is Hayyu Ragea Chewaka. This is my project, *The Last Cup*, an AI-assisted short film inspired by the Ethiopian coffee ceremony. I wanted to explore how a familiar cultural ritual can carry memory, belonging and heritage across generations. The intended audience is Ethiopians and anyone interested in cultural storytelling.”
+1. **0:00–0:35 — Project overview**
+   - Open the GitHub repository and show `storyboard.json`, `pipeline/production.py`, and `.github/workflows/render.yml`.
+   - Explain that the film is 75 seconds, with Amharic narration, English subtitles, an original synthesized instrumental score, and vertical/horizontal exports.
 
-## 0:35–1:20 — Storyboard and structure
+2. **0:35–1:20 — Explain the storyboard**
+   - Show the ten shots: Ethiopian highlands and Arabica diversity; terroir; Sidama, Yirgacheffe, Harrar and Jimma; hand-picking and processing; roasting, jebena brewing and the coffee ceremony.
+   - Explain that the regional tasting notes are presented as profiles, not guarantees for every lot.
 
-“Here is storyboard.json. It defines the ten shots, each shot's duration, Amharic narration, English subtitle, visual prompt, motion prompt and reason for inclusion. The total planned duration is 75 seconds. The schema and validation step help catch invalid storyboard data before production.”
+3. **1:20–2:00 — Edit one prompt live**
+   - In `storyboard.json`, find `shot_03` and change only its `image_prompt` to a clearly described Ethiopian highland coffee farm scene.
+   - Save the file. Show the exact changed line in the editor.
 
-**On screen:** Open storyboard.json and schema/storyboard.schema.json. Show the ten shot IDs and duration fields.
+4. **2:00–3:10 — Run the real pipeline**
+   - In PowerShell from the repository root:
+     ```powershell
+     python -m pipeline.validate
+     python -m pipeline.production
+     ```
+   - Show the actual terminal output. Do not paste fabricated logs or claim the run succeeded unless it does.
+   - The renderer uses the repository's supplied coffee-ceremony montage as scene imagery, synthesizes Amharic speech with gTTS, creates an original algorithmic score, and assembles MP4s with FFmpeg.
 
-## 1:20–2:00 — Pipeline
+5. **3:10–4:30 — Verify outputs**
+   - Show `outputs/final/the_last_cup_vertical.mp4` and `outputs/final/the_last_cup_horizontal.mp4`.
+   - Verify dimensions, duration and audio streams:
+     ```powershell
+     ffprobe -v error -show_entries stream=codec_type,width,height -show_entries format=duration -of json outputs/final/the_last_cup_vertical.mp4
+     ffprobe -v error -show_entries stream=codec_type,width,height -show_entries format=duration -of json outputs/final/the_last_cup_horizontal.mp4
+     ```
+   - Play both exports briefly and confirm audible Amharic narration and music.
 
-“The production code separates validation, keyframe preparation, narration, music and assembly. The Windows instructions and GitHub Actions workflow document how to run the production. The run log records production events. The current implementation uses a generated illustrative image asset, Amharic text-to-speech and an original synthesized instrumental track; it does not claim to use real family recordings or authentic field recordings.”
+## Important honesty checks
 
-**On screen:** Show pipeline files, README instructions and the latest successful Actions run.
-
-## 2:00–2:45 — One real engineering decision
-
-“An important decision was to label the soundtrack honestly. It is a procedurally synthesized accompaniment, not a recording of traditional Ethiopian musicians. I also documented that the visuals are AI-generated illustrations and that pronunciation and cultural details need review. This avoids presenting generated material as documentary evidence.”
-
-**On screen:** Show README.md and ETHICS.md. Only describe issues and fixes that you personally verified.
-
-## 2:45–4:20 — Live change and rerun (required evidence)
-
-“Now I will make one small change to a shot prompt in storyboard.json, validate the storyboard, and rerun production. I will show the changed shot and the resulting log/output so the regeneration is observable.”
-
-**On screen, in the actual recording:**
-1. Make a real, small edit to one shot's `image_prompt` (record the original and changed value).
-2. Save the file.
-3. Run `python -m pipeline.validate`.
-4. Run the documented production command or GitHub Actions workflow.
-5. Show the actual console/Actions result and the generated output file(s).
-
-**Important:** The current repository's pipeline may rebuild the full montage rather than cache/regenerate only one changed shot. Do not claim selective caching unless you have implemented and demonstrated it. If the run rebuilds all shots, say so honestly and record it as a limitation.
-
-## 4:20–5:00 — Deliverables and close
-
-“Here are the final vertical and horizontal versions. I checked the duration, aspect ratio, narration, music, subtitles and AI disclosure card. This project taught me that a strong AI film needs more than generation: it needs a clear story, review, reproducible production and honest disclosure. Thank you.”
-
-**Before upload:** Ensure the recording is under five minutes, contains the real screen actions above, and is shared with anyone-with-link viewer access.
+- The repository's current renderer crops a supplied 3×3 image montage into scene stills; it does **not** generate a new image for every storyboard prompt. Explain this limitation accurately.
+- gTTS is text-to-speech, not a human voice recording.
+- The score is algorithmically synthesized, not a traditional Ethiopian field recording.
+- The end card discloses AI-generated content.
+- Upload the actual MP4 screen recording of this walkthrough to the assignment submission. This Markdown guide is not a substitute.
